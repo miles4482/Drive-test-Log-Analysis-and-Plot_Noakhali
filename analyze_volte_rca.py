@@ -1952,11 +1952,19 @@ def load_excel_rows() -> list[dict]:
 def run() -> list[dict]:
     ensure_l3_extracted()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    voice_modes = {"volte", "srvcc"}
     rows = [
         row for row in load_excel_rows()
         if str(row.get("Call Status")) in ("Dropped", "Failed")
-        and (str(row.get("Operator A")) == "Robi" or str(row.get("Operator B")) == "Robi")
+        and str(row.get("Operator A")) == "Robi"
+        and str(row.get("Operator B")) == "Robi"
+        and str(row.get("Call Mode A") or "").strip().lower() in voice_modes
+        and str(row.get("Call Mode B") or "").strip().lower() in voice_modes
     ]
+    locked = {193273528358, 180388626452, 68719476824, 68719476842}
+    found = {int(row["Session Id A"]) for row in rows}
+    if found != locked:
+        raise SystemExit(f"Robi VoLTE/SRVCC drop and fail sessions {sorted(found)}, locked {sorted(locked)}")
     built: list[tuple[CallRCA, SideTrace, SideTrace]] = []
     for row in rows:
         status = str(row["Call Status"])

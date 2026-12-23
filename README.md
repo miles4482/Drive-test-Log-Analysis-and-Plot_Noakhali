@@ -27,11 +27,11 @@ python publish_csfb_v251.py
 python build_feeder.py
 python build_summary_ppt.py
 python build_web_map.py
-python validate_xlsx_package.py output/Noakhali_DriveTest_Report_v1.00.xlsx
+python validate_xlsx_package.py output/Noakhali_DriveTest_Report_v1.01.xlsx
 ```
 
 Published files:
 
-- `output/Noakhali_DriveTest_Report_v1.00.xlsx`
-- `output/Noakhali_DriveTest_Summary_v1.00.pptx`
-- `output/Noakhali_DriveTest_Web_v1.00.zip`
+- `output/Noakhali_DriveTest_Report_v1.01.xlsx`
+- `output/Noakhali_DriveTest_Summary_v1.01.pptx`
+- `output/Noakhali_DriveTest_Web_v1.01.zip`

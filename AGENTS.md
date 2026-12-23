@@ -17,7 +17,7 @@ Use Noakhali names and Noakhali counts. Do not reuse Bogura or Chandpur samples,
 - Calls: `Call dropped & failed_Noakhali.xlsx`.
 - CST: `Call Setup Time_CST dial to alert_Noakhali.xlsx`. The campaign phones are Robi and Grameenphone. Banglalink is not in this campaign.
 - System dump: `System DUMP.xlsb`.
-- Voice Layer 3: `volte dropped calls_layer3.rar` and `volte failed calls_layer3.rar`. Keep only the named session and the requested side. The dropped archive has 6 sessions. On 4 of those sessions the A and B files are the same dump. The failed archive has 7 sessions, and each has separate A and B files. Most Robi drop and fail calls have no Layer 3 file.
+- Voice Layer 3: `volte dropped calls_layer3.rar` and `volte failed calls_layer3.rar`. Keep only the named session and the requested side. The dropped archive has 6 sessions. On 4 of those sessions the A and B files are the same dump. The failed archive has 7 sessions, and each has separate A and B files. The four Robi VoLTE drop calls in this report each have A and B Layer 3.
 - Data Layer 3 is not in this repository. Do not invent a parameter comparison.
 - Idle samples on EARFCN 38102 are Band 38. They are outside L900, L1800, L2100, and L2600. Leave them out of the report maps and the poor-segment search.
 - Grameenphone has no completed A-party CSFB call in this campaign. Do not invent a CSFB Best median for another operator.
@@ -121,7 +121,7 @@ Call a bad stretch a **Poor segment** on description text and map titles.
 
 ## Drop/Fail, CST, CSFB, and Layer 3
 
-- Drop/Fail analysis covers every Robi call whose status is Dropped or Failed.
+- Drop/Fail analysis covers Robi calls whose status is Dropped or Failed, and whose Call Mode A and Call Mode B are each VoLTE or SRVCC. This Noakhali report has 4 dropped calls and 0 failed calls: Session Id A 193273528358, 180388626452, 68719476824, and 68719476842.
 - Drop/Fail L3 is A party left, B party right, one shared time order. A red box marks where the call dropped or failed.
 - Keep Layer 3 in original time order. Do not regroup by colour.
 - When a Layer 3 file is missing, the root cause uses the call row and the Active radio samples, and the report says the Layer 3 file is missing.

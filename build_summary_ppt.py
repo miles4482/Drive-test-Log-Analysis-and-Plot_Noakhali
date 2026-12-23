@@ -27,17 +27,17 @@ from pptx.util import Emu, Inches, Pt
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "output"
-REPORT = OUTPUT / "Noakhali_DriveTest_Report_v1.00.xlsx"
+REPORT = OUTPUT / "Noakhali_DriveTest_Report_v1.01.xlsx"
 IDLE_NOTES = OUTPUT / "idle_vs_active_notes.json"
 PLOTS = OUTPUT / "plots"
 DESCRIPTIONS = OUTPUT / "bad_spot_descriptions.json"
 ROUTE_PLOT = PLOTS / "excel_cover_active_route.png"
-SUMMARY_VERSION = "1.00"
+SUMMARY_VERSION = "1.01"
 _TOC_SLIDE = None  # set during build(); footers link back here
 INTRO_RSRP_MAP = PLOTS / "ppt_intro_active_rsrp.png"
 DEST = OUTPUT / f"Noakhali_DriveTest_Summary_v{SUMMARY_VERSION}.pptx"
 LATEST_PPT = OUTPUT / "Noakhali_DriveTest_Summary.pptx"
-EXCEL_VERSION = "1.00"
+EXCEL_VERSION = "1.01"
 # Drop/Fail right panel — When / Solution / Key L3 only (full Root lives under map).
 # Never ellipsis-truncate Solution/Root; add a 3rd full-text slide per call when needed.
 DROP_PANEL_LEFT = 7.75
@@ -2924,7 +2924,7 @@ def _l3_volte_slides(prs: Presentation, page: int, pages: int) -> tuple[object, 
         top += row_h
     suggestions = (
         "The uploaded voice Layer 3 covers 6 dropped-call sessions and 7 failed-call sessions. "
-        "Four dropped-call sessions have the same A and B dump. Most Robi drop and fail calls have no Layer 3 file. "
+        "Four dropped-call sessions have the same A and B dump. The four Robi VoLTE drop calls in this report each have A and B Layer 3. "
         "Setup times are on the VoLTE CST ANALYSIS slides."
     )
     _box(slide, Inches(0.40), Inches(top + 0.25), Inches(12.4), Inches(1.15), YELLOW, LINE)
@@ -2943,7 +2943,7 @@ def _l3_volte_slides(prs: Presentation, page: int, pages: int) -> tuple[object, 
             _text(
                 slide, Inches(0.40), Inches(1.20), Inches(12.4), Inches(1.2),
                 "The Noakhali voice Layer 3 does not support a completed-call ladder against Grameenphone. "
-                "Four dropped-call sessions have the same A and B dump, and most drop and fail calls have no Layer 3 file.",
+                "Four dropped-call sessions have the same A and B dump. The four Robi VoLTE drop calls in this report each have A and B Layer 3.",
                 16, INK,
             )
             _footer(slide, page, pages)
